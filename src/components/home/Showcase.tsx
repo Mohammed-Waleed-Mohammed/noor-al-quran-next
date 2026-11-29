@@ -42,7 +42,7 @@ export function Showcase({ locale }: { locale: Locale }) {
     : t.screens.map((s) => ({ key: s.key, src: null, alt: s.title }))
 
   return (
-    <section id="app" className="relative overflow-hidden py-24 sm:py-32">
+    <section id="app" data-section-id="app" className="relative overflow-hidden py-24 sm:py-32">
       <div
         aria-hidden="true"
         className="absolute inset-x-0 top-1/3 -z-10 mx-auto h-96 max-w-4xl rounded-full bg-periwinkle-deep/20 blur-3xl"

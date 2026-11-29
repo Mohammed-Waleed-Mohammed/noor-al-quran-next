@@ -82,6 +82,7 @@ export function SiteHeader({ locale, page = '' }: { locale: Locale; page?: Page 
           <Link
             href={localePath(other, page)}
             prefetch={false}
+            data-lang-switch={other}
             hrefLang={other}
             lang={other}
             aria-label={t.langSwitch.target}
@@ -93,7 +94,7 @@ export function SiteHeader({ locale, page = '' }: { locale: Locale; page?: Page 
             {t.langSwitch.label}
           </Link>
           <div className="hidden sm:block">
-            <PlayButton locale={locale} compact />
+            <PlayButton locale={locale} place="nav" compact />
           </div>
           <button
             type="button"
@@ -122,7 +123,7 @@ export function SiteHeader({ locale, page = '' }: { locale: Locale; page?: Page 
               </Link>
             ))}
             <div className="mt-3 sm:hidden">
-              <PlayButton locale={locale} />
+              <PlayButton locale={locale} place="nav_menu" />
             </div>
           </Container>
         </nav>

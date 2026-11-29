@@ -48,6 +48,9 @@ export function DeleteAccountPage({ locale }: { locale: Locale }) {
               <p className="mt-4">{t.webBody}</p>
               <a
                 href={mailto}
+                data-cta-id="delete_account_email"
+                data-cta-location="delete_account_page"
+                data-cta-destination="contact"
                 className="mt-5 inline-flex items-center gap-2 rounded-xl bg-periwinkle-ink px-5 py-3 font-medium text-white hover:bg-periwinkle-deep"
               >
                 <Mail aria-hidden="true" className="h-4 w-4" />

@@ -19,7 +19,7 @@ export const APK_URL = '/noor-al-quran.apk'
 export const CONTACT_EMAIL = 'mohammed.waleed.mohammed999@gmail.com'
 
 /** Date the privacy policy text last changed (ISO). */
-export const PRIVACY_UPDATED = '2026-11-26'
+export const PRIVACY_UPDATED = '2026-11-29'
 
 export const APP_NAME = { ar: 'نور القرآن', en: 'Noor Al-Quran' } as const
 

@@ -37,13 +37,13 @@ const ar: PrivacyDict = {
   title: 'سياسة الخصوصية',
   updated: 'آخر تحديث',
   intro:
-    'توضح هذه السياسة البيانات التي يتعامل معها تطبيق «نور القرآن» لأجهزة أندرويد وهذا الموقع، وأين تُحفظ، ومع من تُشارك، وكيف تتحكم فيها. كتبناها بلغة واضحة، وهي تصف ما يفعله التطبيق فعلًا.',
+    'توضح هذه السياسة البيانات التي يتعامل معها تطبيق «نور القرآن» لأجهزة أندرويد، وتطبيق الويب (quran-noor-app.netlify.app)، وهذا الموقع، وأين تُحفظ، ومع من تُشارك، وكيف تتحكم فيها. كتبناها بلغة واضحة، وهي تصف ما يفعله التطبيق فعلًا.',
   glanceTitle: 'باختصار',
   glance: [
     'يمكنك استخدام التطبيق كاملًا دون حساب، وتبقى بياناتك حينها على جهازك فقط.',
     'الحساب اختياري، ولا يُرفع منه إلا اسم العرض والبلد والنقاط وسجلها.',
     'يظهر اسم العرض والبلد والنقاط في لوحة الترتيب داخل التطبيق.',
-    'لا إعلانات، ولا أدوات تحليلات، ولا تقارير أعطال، ولا بيع للبيانات.',
+    'لا إعلانات ولا بيع للبيانات. تطبيق أندرويد بلا أدوات تحليلات؛ أما الموقع وتطبيق الويب فيستخدمان Google Analytics لإحصاءات الزيارات، بموافقتك حيث يلزم.',
     'يمكنك حذف حسابك وبياناته من التطبيق في أي وقت، أو طلب ذلك من هذا الموقع.',
   ],
   tocTitle: 'المحتويات',
@@ -140,6 +140,7 @@ const ar: PrivacyDict = {
               ['مزودو الإذاعات والقنوات', 'البث المباشر للإذاعات والقنوات التلفزيونية من مصادرها.'],
               ['Google Firebase', 'تسجيل الدخول وقاعدة البيانات، وقراءة إعداد عام لمعرفة وجود تحديث للتطبيق.'],
               ['Google Play', 'عند فتح صفحة التطبيق في المتجر للتحديث أو المشاركة.'],
+              ['Google Analytics', 'إحصاءات زيارات الموقع وتطبيق الويب فقط (انظر «الإحصاءات»).'],
             ],
           },
         },
@@ -152,7 +153,7 @@ const ar: PrivacyDict = {
         {
           ul: [
             'لا نعرض إعلانات ولا نستخدم شبكات إعلانية.',
-            'لا نستخدم أدوات تحليلات أو تتبّع، ولا خدمات تقارير الأعطال.',
+            'لا يستخدم تطبيق أندرويد أدوات تحليلات أو تتبّع أو تقارير أعطال (للموقع وتطبيق الويب انظر «الإحصاءات»).',
             'لا نبيع بياناتك ولا نؤجرها ولا نشاركها لأغراض تسويقية.',
             'لا نطلب موقعك الجغرافي؛ البلد يُستنتج من إعدادات لغة الجهاز ومنطقته فقط.',
             'لا نصل إلى جهات الاتصال أو الكاميرا أو الميكروفون.',
@@ -242,10 +243,43 @@ const ar: PrivacyDict = {
     },
     {
       id: 'website',
-      title: 'هذا الموقع',
+      title: 'هذا الموقع وتطبيق الويب',
       blocks: [
         {
-          p: 'لا يستخدم هذا الموقع ملفات تعريف الارتباط ولا أدوات تحليلات، والخطوط مستضافة عليه مباشرة. تحتفظ منصة الاستضافة (Netlify) بسجلات تقنية معتادة مثل عنوان IP لتشغيل الموقع وحمايته.',
+          p: 'يقدّم تطبيق الويب المزايا نفسها: يحفظ إعداداتك ومفضلاتك وتحميلاتك في مساحة المتصفح على جهازك (التخزين المحلي وقاعدة بيانات المتصفح وذاكرة التخزين المؤقت)، ويستخدم الحساب الاختياري وقاعدة البيانات ولوحة الترتيب نفسها الموضحة أعلاه.',
+        },
+        {
+          p: 'يُستضاف الموقع وتطبيق الويب على Netlify، التي تحتفظ بسجلات تقنية معتادة مثل عنوان IP لتشغيلهما وحمايتهما. والخطوط مستضافة على الموقع نفسه.',
+        },
+      ],
+    },
+    {
+      id: 'analytics',
+      title: 'الإحصاءات (Google Analytics)',
+      blocks: [
+        {
+          p: 'يستخدم هذا الموقع وتطبيق الويب خدمة Google Analytics 4 لنعرف كيف يُستخدمان — عدد الزيارات، والصفحات والأزرار الأكثر استخدامًا — فنحسّنهما. لا يستخدمها تطبيق أندرويد.',
+        },
+        {
+          ul: [
+            'الصفحات التي تزورها ووقت الزيارة.',
+            'الضغط على الأزرار والروابط (مثل التنزيل أو فتح تطبيق الويب)، والأسئلة الشائعة التي تفتحها، والأقسام التي تصل إليها.',
+            'نوع الجهاز والمتصفح ولغته وحجم الشاشة.',
+            'الموقع التقريبي (البلد والمدينة) المستنتج من عنوان IP؛ لا تحفظ Google Analytics 4 عناوين IP.',
+            'كيف وصلت إلينا (الموقع المُحيل أو رابط الحملة).',
+          ],
+        },
+        {
+          p: 'لا نرسل إليها اسمك أو بريدك الإلكتروني أو أي بيانات من حسابك، ولا نفعّل إشارات Google ولا أي ميزات إعلانية.',
+        },
+        {
+          p: 'تضع Google Analytics ملفات تعريف ارتباط في متصفحك (⁦_ga⁩ و ⁦_ga_*⁩) لتمييز الزيارات المتكررة، وتنتهي صلاحيتها خلال سنتين. وتُحفظ بيانات الإحصاءات لدى Google مدة لا تتجاوز 14 شهرًا، وتعالجها Google وفق سياسة خصوصيتها، وقد تكون خوادمها خارج بلدك.',
+        },
+        {
+          p: 'في المنطقة الاقتصادية الأوروبية والمملكة المتحدة وسويسرا لا تُستخدم ملفات تعريف الارتباط التحليلية إلا بعد موافقتك (وضع الموافقة من Google)؛ وقبلها لا تُرسل إلا إشارات بلا ملفات تعريف ارتباط. وإذا كان متصفحك يرسل «عدم التتبّع» (Do Not Track) فلا نحمّل الإحصاءات أصلًا.',
+        },
+        {
+          note: 'يمكنك تغيير اختيارك في أي وقت من الزر أدناه، أو تثبيت إضافة المتصفح من Google لإيقاف Google Analytics: tools.google.com/dlpage/gaoptout',
         },
       ],
     },
@@ -274,13 +308,13 @@ const en: PrivacyDict = {
   title: 'Privacy policy',
   updated: 'Last updated',
   intro:
-    'This policy explains what data the Noor Al-Quran Android app and this website handle, where it is stored, who it is shared with, and how you control it. It is written in plain language and describes what the app actually does.',
+    'This policy explains what data the Noor Al-Quran Android app, the web app (quran-noor-app.netlify.app) and this website handle, where it is stored, who it is shared with, and how you control it. It is written in plain language and describes what the app actually does.',
   glanceTitle: 'At a glance',
   glance: [
     'You can use the whole app without an account; your data then stays on your device only.',
     'An account is optional. Only your display name, country, points and their history are uploaded.',
     'Your display name, country and points appear on the in-app leaderboard.',
-    'No ads, no analytics, no crash reporting, and we never sell data.',
+    'No ads, and we never sell data. The Android app uses no analytics; the website and web app use Google Analytics for visit statistics, with your consent where required.',
     'You can delete your account and its data in the app at any time, or request it on this site.',
   ],
   tocTitle: 'Contents',
@@ -377,6 +411,7 @@ const en: PrivacyDict = {
               ['Radio and TV providers', 'Live radio and TV streams, straight from their sources.'],
               ['Google Firebase', 'Sign-in and the database, and reading a public setting that tells the app whether an update is available.'],
               ['Google Play', 'When you open the app’s store page to update or share it.'],
+              ['Google Analytics', 'Visit statistics for the website and web app only (see “Analytics”).'],
             ],
           },
         },
@@ -389,7 +424,7 @@ const en: PrivacyDict = {
         {
           ul: [
             'We don’t show ads or use ad networks.',
-            'We don’t use analytics, tracking or crash-reporting services.',
+            'The Android app uses no analytics, tracking or crash-reporting services (for the website and web app, see “Analytics”).',
             'We don’t sell, rent or share your data for marketing.',
             'We don’t request your location; your country is inferred only from your device’s language and region settings.',
             'We don’t access your contacts, camera or microphone.',
@@ -477,10 +512,43 @@ const en: PrivacyDict = {
     },
     {
       id: 'website',
-      title: 'This website',
+      title: 'This website and the web app',
       blocks: [
         {
-          p: 'This website uses no cookies and no analytics, and its fonts are hosted on the site itself. The hosting platform (Netlify) keeps standard technical logs, such as IP addresses, to run and protect the site.',
+          p: 'The web app offers the same features: it keeps your settings, favourites and downloads in your browser’s storage on your device (local storage, the browser database and cache), and uses the same optional account, database and leaderboard described above.',
+        },
+        {
+          p: 'The website and web app are hosted on Netlify, which keeps standard technical logs, such as IP addresses, to run and protect them. Fonts are hosted on the site itself.',
+        },
+      ],
+    },
+    {
+      id: 'analytics',
+      title: 'Analytics (Google Analytics)',
+      blocks: [
+        {
+          p: 'This website and the web app use Google Analytics 4 to understand how they are used — how many visits, which pages and buttons — so we can improve them. The Android app does not use it.',
+        },
+        {
+          ul: [
+            'Pages you visit and when.',
+            'Clicks on buttons and links (such as downloading or opening the web app), FAQ items you open, and sections you scroll to.',
+            'Device type, browser, its language and screen size.',
+            'Approximate location (country and city) derived from your IP address; Google Analytics 4 doesn’t store IP addresses.',
+            'How you arrived (referring site or campaign link).',
+          ],
+        },
+        {
+          p: 'We never send it your name, email or anything from your account, and we don’t enable Google signals or any advertising features.',
+        },
+        {
+          p: 'Google Analytics sets cookies in your browser (_ga and _ga_*) to recognise repeat visits; they expire after two years. Analytics data is kept by Google for no longer than 14 months and processed under Google’s privacy policy, possibly on servers outside your country.',
+        },
+        {
+          p: 'In the EEA, the UK and Switzerland, analytics cookies are only used after you agree (Google Consent Mode); before that, only cookieless signals are sent. If your browser sends Do Not Track, analytics doesn’t load at all.',
+        },
+        {
+          note: 'You can change your choice at any time with the button below, or install Google’s browser add-on to opt out of Google Analytics: tools.google.com/dlpage/gaoptout',
         },
       ],
     },

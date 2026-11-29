@@ -14,7 +14,7 @@ export function Numbers({ locale, reciters }: { locale: Locale; reciters: number
     { value: 2, label: t.languages },
   ]
   return (
-    <section aria-labelledby="numbers-title" className="py-16">
+    <section data-section-id="numbers" aria-labelledby="numbers-title" className="py-16">
       <Container>
         <h2 id="numbers-title" className="sr-only">
           {t.title}

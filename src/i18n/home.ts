@@ -53,7 +53,7 @@ type Dict = {
     source: string
   }
   privacy: { eyebrow: string; title: string; points: string[]; link: string }
-  faq: { eyebrow: string; title: string; lead: string; contact: string; items: { q: string; a: string }[] }
+  faq: { eyebrow: string; title: string; lead: string; contact: string; items: { id: string; q: string; a: string }[] }
   download: { title: string; lead: string; android: string }
   footer: {
     tagline: string
@@ -170,7 +170,7 @@ const ar: Dict = {
     points: [
       'يعمل التطبيق كاملًا دون إنشاء حساب.',
       'الحساب اختياري، ويُستخدم للترتيب وحفظ نقاطك فقط.',
-      'لا إعلانات، ولا أدوات تحليلات أو تتبّع.',
+      'لا إعلانات. التطبيق بلا أدوات تحليلات، والموقع يقيس الزيارات دون أن يعرّف بك.',
       'يمكنك حذف حسابك وبياناته في أي وقت.',
     ],
     link: 'اقرأ سياسة الخصوصية',
@@ -182,34 +182,42 @@ const ar: Dict = {
     contact: 'راسلنا',
     items: [
       {
+        id: 'free',
         q: 'هل التطبيق مجاني؟',
         a: 'نعم. نور القرآن مجاني بالكامل، دون إعلانات أو مشتريات داخل التطبيق.',
       },
       {
+        id: 'account',
         q: 'هل أحتاج إلى حساب؟',
         a: 'لا. كل مزايا الاستماع تعمل دون حساب. تسجيل الدخول بحساب Google أو بالبريد الإلكتروني اختياري، ويلزم فقط للظهور في الترتيب وحفظ نقاطك.',
       },
       {
+        id: 'offline',
         q: 'هل يمكنني الاستماع دون إنترنت؟',
         a: 'نعم. حمّل السور أو مصحف القارئ كاملًا، وكذلك صوتيات الأذكار، وستُشغَّل من جهازك دون اتصال.',
       },
       {
+        id: 'sources',
         q: 'من أين تأتي التلاوات؟',
         a: 'من مكتبة MP3Quran المفتوحة، وتُبث من خوادمها. وتأتي الإذاعات من مصادرها المباشرة.',
       },
       {
+        id: 'points',
         q: 'كيف تُحسب النقاط؟',
         a: 'تُحسب على وقت الاستماع الفعلي، ويختلف وزنها حسب السورة. ولا تُحتسب الجلسة إذا رُفعت سرعة التشغيل فوق ‎1×‎.',
       },
       {
+        id: 'rankings',
         q: 'متى يُحدَّث الترتيب؟',
         a: 'يُعاد حساب الترتيب العالمي وترتيب كل بلد مرة يوميًا.',
       },
       {
+        id: 'devices',
         q: 'على أي الأجهزة يعمل؟',
         a: 'على أجهزة أندرويد من متجر Google Play أو بتنزيل ملف APK من هذا الموقع، وعلى آيفون وآيباد كتطبيق ويب تضيفه إلى شاشتك الرئيسية من Safari.',
       },
       {
+        id: 'delete_account',
         q: 'كيف أحذف حسابي؟',
         a: 'من التطبيق: الملف الشخصي ← حذف الحساب. أو اطلب الحذف عبر صفحة «حذف الحساب» في هذا الموقع.',
       },
@@ -335,7 +343,7 @@ const en: Dict = {
     points: [
       'Everything works without creating an account.',
       'An account is optional, used only for rankings and backing up your points.',
-      'No ads, no analytics, no tracking.',
+      'No ads. The app has no analytics; the website measures visits without identifying you.',
       'You can delete your account and its data at any time.',
     ],
     link: 'Read the privacy policy',
@@ -347,34 +355,42 @@ const en: Dict = {
     contact: 'Email us',
     items: [
       {
+        id: 'free',
         q: 'Is the app free?',
         a: 'Yes. Noor Al-Quran is completely free, with no ads and no in-app purchases.',
       },
       {
+        id: 'account',
         q: 'Do I need an account?',
         a: 'No. Every listening feature works without one. Signing in with Google or email is optional and only needed to appear on the leaderboard and back up your points.',
       },
       {
+        id: 'offline',
         q: 'Can I listen offline?',
         a: 'Yes. Download surahs or a reciter’s whole mushaf, as well as athkar audio, and they play from your device without a connection.',
       },
       {
+        id: 'sources',
         q: 'Where do the recitations come from?',
         a: 'From the open MP3Quran library, streamed from its servers. Radio stations stream from their own sources.',
       },
       {
+        id: 'points',
         q: 'How are points calculated?',
         a: 'From your real listening time, weighted by surah. A session doesn’t count if playback speed is raised above 1×.',
       },
       {
+        id: 'rankings',
         q: 'When are rankings updated?',
         a: 'The worldwide and per-country rankings are recalculated once a day.',
       },
       {
+        id: 'devices',
         q: 'Which devices are supported?',
         a: 'Android, through Google Play or the APK on this site; and iPhone and iPad as a web app you add to your home screen from Safari.',
       },
       {
+        id: 'delete_account',
         q: 'How do I delete my account?',
         a: 'In the app: Profile → Delete account. Or request deletion on the “Delete account” page of this site.',
       },

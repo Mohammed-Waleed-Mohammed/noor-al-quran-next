@@ -8,10 +8,10 @@ import { APP_NAME, CONTACT_EMAIL, PLAY_URL, localePath, type Locale } from '@/li
 export function SiteFooter({ locale }: { locale: Locale }) {
   const t = homeDict[locale].footer
   const links = [
-    { href: localePath(locale, '/privacy'), label: t.privacy },
-    { href: localePath(locale, '/delete-account'), label: t.deleteAccount },
-    { href: `mailto:${CONTACT_EMAIL}`, label: t.contact },
-    { href: PLAY_URL, label: 'Google Play', external: true },
+    { href: localePath(locale, '/privacy'), label: t.privacy, cta: 'footer_privacy', dest: 'privacy' },
+    { href: localePath(locale, '/delete-account'), label: t.deleteAccount, cta: 'footer_delete_account', dest: 'delete_account' },
+    { href: `mailto:${CONTACT_EMAIL}`, label: t.contact, cta: 'footer_contact', dest: 'contact' },
+    { href: PLAY_URL, label: 'Google Play', external: true, cta: 'footer_play_store', dest: 'google_play' },
   ]
   return (
     <footer className="border-t border-pearl/10 bg-abyss">
@@ -28,6 +28,9 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             <Link
               key={l.href}
               href={l.href}
+              data-cta-id={l.cta}
+              data-cta-location="footer"
+              data-cta-destination={l.dest}
               {...(l.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
               className="text-on-night-soft transition-colors hover:text-ice"
             >

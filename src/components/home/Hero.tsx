@@ -13,7 +13,7 @@ import heroImage from '../../../public/home-hero.jpg'
 export function Hero({ locale }: { locale: Locale }) {
   const t = homeDict[locale].hero
   return (
-    <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden pt-28 pb-24">
+    <section data-section-id="hero" className="relative isolate flex min-h-[100svh] items-center overflow-hidden pt-28 pb-24">
       {/* The app's own home artwork: a moonlit lake under a crescent. */}
       <Image
         src={heroImage}
@@ -47,8 +47,8 @@ export function Hero({ locale }: { locale: Locale }) {
           />
           <p className="mx-auto mt-6 max-w-2xl text-lg text-on-night-soft sm:text-xl">{t.lead}</p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-            <PlayButton locale={locale} />
-            <ApkLink locale={locale} />
+            <PlayButton locale={locale} place="hero" />
+            <ApkLink locale={locale} place="hero" />
           </div>
         </div>
       </Container>

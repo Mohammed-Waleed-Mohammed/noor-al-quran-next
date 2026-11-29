@@ -4,6 +4,7 @@ import { Info, Mail } from 'lucide-react'
 import { Container } from '@/components/Container'
 import { SiteFooter } from '@/components/SiteFooter'
 import { SiteHeader } from '@/components/SiteHeader'
+import { AnalyticsChoice } from '@/components/privacy/AnalyticsChoice'
 import { Toc } from '@/components/privacy/Toc'
 import { privacyDict, type Block } from '@/i18n/privacy'
 import { pageMetadata } from '@/lib/metadata'
@@ -111,9 +112,13 @@ export function PrivacyPage({ locale }: { locale: Locale }) {
                     {s.blocks.map((b, j) => (
                       <BlockView key={j} block={b} />
                     ))}
+                    {s.id === 'analytics' && <AnalyticsChoice locale={locale} />}
                     {s.id === 'contact' && (
                       <a
                         href={`mailto:${CONTACT_EMAIL}`}
+                        data-cta-id="privacy_contact"
+                        data-cta-location="privacy_page"
+                        data-cta-destination="contact"
                         className="inline-flex items-center gap-2 rounded-xl bg-periwinkle-ink px-4 py-2.5 font-latin text-sm font-medium break-all text-white hover:bg-periwinkle-deep"
                       >
                         <Mail aria-hidden="true" className="h-4 w-4 shrink-0" />

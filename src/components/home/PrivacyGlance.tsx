@@ -9,7 +9,7 @@ export function PrivacyGlance({ locale }: { locale: Locale }) {
   const t = homeDict[locale].privacy
   const Arrow = locale === 'ar' ? ArrowLeft : ArrowRight
   return (
-    <section className="py-16 sm:py-24">
+    <section data-section-id="privacy" className="py-16 sm:py-24">
       <Container>
         <div className="grid gap-10 rounded-4xl bg-moonlight p-8 text-ink sm:p-12 lg:grid-cols-[1fr_1.2fr] lg:items-center">
           <div>
@@ -20,6 +20,9 @@ export function PrivacyGlance({ locale }: { locale: Locale }) {
             <h2 className="mt-2 text-3xl font-semibold text-balance">{t.title}</h2>
             <Link
               href={localePath(locale, '/privacy')}
+              data-cta-id="privacy_section_policy"
+              data-cta-location="privacy_section"
+              data-cta-destination="privacy"
               className="mt-6 inline-flex items-center gap-2 font-semibold text-periwinkle-ink underline-offset-4 hover:underline"
             >
               {t.link}

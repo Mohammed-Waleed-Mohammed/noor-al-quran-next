@@ -10,6 +10,7 @@ export function Download({ locale }: { locale: Locale }) {
   return (
     <section
       id="download"
+      data-section-id="cta_section"
       className="relative isolate overflow-hidden bg-gradient-to-b from-night via-navy-deep to-abyss py-28 sm:py-36"
     >
       <MoonAurora className="pointer-events-none absolute inset-0 -z-10" />
@@ -18,8 +19,8 @@ export function Download({ locale }: { locale: Locale }) {
         <h2 className="mt-8 text-3xl font-semibold text-balance sm:text-5xl">{t.title}</h2>
         <p className="mx-auto mt-5 max-w-xl text-lg text-on-night-soft">{t.lead}</p>
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-          <PlayButton locale={locale} />
-          <ApkLink locale={locale} />
+          <PlayButton locale={locale} place="cta_section" />
+          <ApkLink locale={locale} place="cta_section" />
         </div>
       </Container>
     </section>
