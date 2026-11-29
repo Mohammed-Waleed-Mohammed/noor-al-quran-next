@@ -2,13 +2,12 @@ import localFont from 'next/font/local'
 
 // The same families the app bundles (assets/fonts in the mobile repo),
 // converted losslessly to WOFF2. Arabic text uses Cairo or Tajawal only;
-// Poppins has no Arabic glyphs. Each language preloads only the families it
+// Poppins has no Arabic glyphs. Cairo is only used for headings, all at
+// semibold, so only that weight ships (lighter requests resolve to it). Each language preloads only the families it
 // renders most; the others still load on demand.
 
 const cairo = localFont({
   src: [
-    { path: '../fonts/Cairo-Regular.woff2', weight: '400', style: 'normal' },
-    { path: '../fonts/Cairo-Medium.woff2', weight: '500', style: 'normal' },
     { path: '../fonts/Cairo-SemiBold.woff2', weight: '600', style: 'normal' },
   ],
   variable: '--font-cairo',

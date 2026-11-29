@@ -2,7 +2,7 @@
 
 import dynamic from 'next/dynamic'
 import { useEffect, useRef, useState } from 'react'
-import { useReducedMotion } from 'framer-motion'
+import { useReducedMotion } from '@/lib/useReducedMotion'
 
 // WebGL backdrops are decorative: they load lazily (never server-rendered),
 // mount only once their area nears the viewport, and are skipped entirely
@@ -38,7 +38,7 @@ function saveData() {
 }
 
 /**
- * Hero moonbeam. Starts only once the page is idle (so it never competes with
+ * Hero moonbeam. Starts on the first interaction (so it never competes with
  * first paint), and is skipped on small screens and in data-saver mode — the
  * hero photo already carries the moonlight there.
  */
@@ -48,16 +48,15 @@ export function MoonRays({ className }: { className?: string }) {
   const [ready, setReady] = useState(false)
   useEffect(() => {
     if (saveData() || window.matchMedia('(max-width: 767px)').matches) return
-    const w = window as Window & {
-      requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number
-      cancelIdleCallback?: (id: number) => void
+    // Start on the visitor's first sign of life rather than during load, so the
+    // WebGL work never competes with first paint or hydration.
+    const events = ['pointermove', 'pointerdown', 'scroll', 'keydown', 'touchstart'] as const
+    const start = () => {
+      setReady(true)
+      events.forEach((e) => window.removeEventListener(e, start))
     }
-    if (w.requestIdleCallback) {
-      const id = w.requestIdleCallback(() => setReady(true), { timeout: 2500 })
-      return () => w.cancelIdleCallback?.(id)
-    }
-    const t = window.setTimeout(() => setReady(true), 1200)
-    return () => window.clearTimeout(t)
+    events.forEach((e) => window.addEventListener(e, start, { once: true, passive: true }))
+    return () => events.forEach((e) => window.removeEventListener(e, start))
   }, [])
   return (
     <div ref={ref} aria-hidden="true" className={className}>

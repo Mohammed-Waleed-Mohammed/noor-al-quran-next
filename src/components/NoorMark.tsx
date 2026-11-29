@@ -1,38 +1,24 @@
-'use client'
-
 import { useId } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
 
 import { MARK, MARK_SYMBOL_VIEWBOX } from '@/lib/mark'
 
 type Props = {
   /** Draw the indigo tile behind the symbol (use on light surfaces). */
   tile?: boolean
-  /** Stroke-draw the arch, then reveal the rest, once on mount. */
+  /** Stroke-draw the arch, then reveal the rest, once on load. */
   animate?: boolean
   className?: string
   title?: string
 }
 
-const ease = [0.42, 0, 0.58, 1] as const
-
+// The entrance animation is pure CSS (`noor-draw` / `noor-fade` in
+// tailwind.css): no JavaScript, works before hydration, and is switched off
+// entirely under prefers-reduced-motion.
 export function NoorMark({ tile = false, animate = false, className, title }: Props) {
   const id = useId().replace(/:/g, '')
-  // Always keep the same initial/animate props so the server-rendered first
-  // frame resolves on the client; reduced motion just makes it instant.
-  const reduce = useReducedMotion()
   const c = MARK.colors
-  const timing = (delay: number, duration: number) =>
-    reduce ? { duration: 0 } : { delay, duration, ease }
-
-  const reveal = (delay: number) =>
-    animate
-      ? {
-          initial: { opacity: 0 },
-          animate: { opacity: 1 },
-          transition: timing(delay, 0.6),
-        }
-      : {}
+  const fade = (delay: number) =>
+    animate ? { className: 'noor-fade', style: { animationDelay: `${delay}s` } } : {}
 
   return (
     <svg
@@ -54,43 +40,31 @@ export function NoorMark({ tile = false, animate = false, className, title }: Pr
         </clipPath>
       </defs>
       {tile && <rect width="1024" height="1024" rx="228" fill={MARK.background} />}
-      <motion.g {...reveal(0.9)}>
+      <g {...fade(0.9)}>
         <path d={MARK.arch} fill={`url(#${id}g)`} />
-        <path
-          d={MARK.arch}
-          fill="none"
-          stroke={c.archLine}
-          strokeWidth={44}
-          clipPath={`url(#${id}a)`}
-        />
-      </motion.g>
-      <motion.path
+        <path d={MARK.arch} fill="none" stroke={c.archLine} strokeWidth={44} clipPath={`url(#${id}a)`} />
+      </g>
+      <path
         d={MARK.arch}
         fill="none"
         stroke={c.archBand}
         strokeWidth={34}
         strokeLinejoin="round"
-        {...(animate
-          ? {
-              initial: { pathLength: 0 },
-              animate: { pathLength: 1 },
-              transition: timing(0, 1.4),
-            }
-          : {})}
+        {...(animate ? { pathLength: 1, className: 'noor-draw' } : {})}
       />
-      <motion.path d={MARK.crescent} fill={c.crescent} fillRule="evenodd" {...reveal(1.2)} />
+      <path d={MARK.crescent} fill={c.crescent} fillRule="evenodd" {...fade(1.2)} />
       <g fill="none" stroke={c.arcs} strokeWidth={9} strokeLinecap="round">
         {MARK.arcs.map((d, i) => (
-          <motion.path key={d} d={d} {...reveal(1.9 - i * 0.2)} />
+          <path key={d} d={d} {...fade(1.9 - i * 0.2)} />
         ))}
       </g>
-      <motion.g strokeLinejoin="round" {...reveal(1.0)}>
+      <g strokeLinejoin="round" {...fade(1.0)}>
         <path d={MARK.cover} fill={MARK.background} stroke={c.pearl} strokeWidth={12} />
         <path d={MARK.pageStack} fill={c.pearl} stroke={c.line} strokeWidth={6} />
         <path d={MARK.pageLeft} fill={c.page} stroke={c.line} strokeWidth={6} />
         <path d={MARK.pageRight} fill={c.page} stroke={c.line} strokeWidth={6} />
         <ellipse cx="512" cy="828" rx="20" ry="11" fill={c.line} />
-      </motion.g>
+      </g>
     </svg>
   )
 }

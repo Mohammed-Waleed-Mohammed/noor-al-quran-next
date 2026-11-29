@@ -5,16 +5,12 @@ import { Container } from '@/components/Container'
 import { SiteFooter } from '@/components/SiteFooter'
 import { SiteHeader } from '@/components/SiteHeader'
 import { deleteDict } from '@/i18n/privacy'
-import { pageAlternates } from '@/lib/metadata'
+import { pageMetadata } from '@/lib/metadata'
 import { CONTACT_EMAIL, type Locale } from '@/lib/site'
 
 export function deleteAccountMetadata(locale: Locale): Metadata {
   const t = deleteDict[locale]
-  return {
-    title: t.metaTitle,
-    description: t.metaDescription,
-    alternates: pageAlternates(locale, '/delete-account'),
-  }
+  return pageMetadata(locale, '/delete-account', { title: t.metaTitle, description: t.metaDescription })
 }
 
 export function DeleteAccountPage({ locale }: { locale: Locale }) {

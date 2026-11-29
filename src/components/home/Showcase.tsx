@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { useReducedMotion } from 'framer-motion'
+import { useReducedMotion } from '@/lib/useReducedMotion'
 
 import { Container } from '@/components/Container'
 import { NoorMark } from '@/components/NoorMark'

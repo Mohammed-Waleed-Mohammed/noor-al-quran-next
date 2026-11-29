@@ -6,16 +6,12 @@ import { SiteFooter } from '@/components/SiteFooter'
 import { SiteHeader } from '@/components/SiteHeader'
 import { Toc } from '@/components/privacy/Toc'
 import { privacyDict, type Block } from '@/i18n/privacy'
-import { pageAlternates } from '@/lib/metadata'
+import { pageMetadata } from '@/lib/metadata'
 import { CONTACT_EMAIL, PRIVACY_UPDATED, formatDate, type Locale } from '@/lib/site'
 
 export function privacyMetadata(locale: Locale): Metadata {
   const t = privacyDict[locale]
-  return {
-    title: t.metaTitle,
-    description: t.metaDescription,
-    alternates: pageAlternates(locale, '/privacy'),
-  }
+  return pageMetadata(locale, '/privacy', { title: t.metaTitle, description: t.metaDescription })
 }
 
 function BlockView({ block }: { block: Block }) {

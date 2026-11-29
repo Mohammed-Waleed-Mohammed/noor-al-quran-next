@@ -139,12 +139,19 @@ async function icons() {
     join(root, 'src/app/manifest.json'),
     JSON.stringify(
       {
+        id: '/',
         name: 'Noor Al-Quran · نور القرآن',
-        short_name: 'Noor Al-Quran',
+        short_name: 'نور القرآن',
+        description:
+          'استمع إلى القرآن الكريم بأصوات مئات القرّاء، مع الإذاعات والأذكار — Listen to the Holy Quran from hundreds of reciters, with radio and athkar.',
+        lang: 'ar',
+        dir: 'rtl',
         start_url: '/',
+        scope: '/',
         display: 'standalone',
         theme_color: '#141B3D',
         background_color: '#141B3D',
+        categories: ['lifestyle', 'education', 'music'],
         icons: [
           { src: '/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
           { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },

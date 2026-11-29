@@ -76,8 +76,12 @@ export function SiteHeader({ locale, page = '' }: { locale: Locale; page?: Page 
         </nav>
 
         <div className="flex items-center gap-3">
+          {/* Each language has its own root layout, so switching is a full page
+              load anyway; prefetching would only download the other
+              language's fonts and scripts up front. */}
           <Link
             href={localePath(other, page)}
+            prefetch={false}
             hrefLang={other}
             lang={other}
             aria-label={t.langSwitch.target}
