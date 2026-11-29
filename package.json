@@ -10,7 +10,8 @@
     "start": "next start",
     "lint": "next lint",
     "brand:og": "node scripts/brand-assets.mts og",
-    "brand:icons": "node scripts/brand-assets.mts icons"
+    "brand:icons": "node scripts/brand-assets.mts icons",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "browserslist": "defaults, not ie <= 11",
   "dependencies": {

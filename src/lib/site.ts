@@ -36,3 +36,25 @@ export function formatDate(locale: Locale, iso: string) {
     year: 'numeric',
   }).format(new Date(iso))
 }
+
+/**
+ * Search-engine site verification (meta tags on every page). Each console
+ * gives a code when you add https://nooralquran.netlify.app as a property
+ * with the "HTML tag" / "meta tag" method — paste it here and deploy.
+ * Empty values are left out of the page.
+ */
+export const SITE_VERIFICATION = {
+  /** Google Search Console. Pre-filled with the account's code from the PWA. */
+  google: 'PDUXSc5C6QU8A_jK4kUoZFFgMaZ5el74VMNNwuVh4GE',
+  /** Bing Webmaster Tools (msvalidate.01). Or skip it: Bing can import the
+   *  site from Google Search Console instead. */
+  bing: '',
+  /** Yandex Webmaster (yandex-verification). */
+  yandex: '',
+  /** Naver Search Advisor (naver-site-verification). */
+  naver: '',
+}
+
+/** IndexNow key (Bing, Yandex, Naver, Seznam…). The same value is served at
+ *  /<key>.txt; `node scripts/indexnow.mjs` submits the sitemap's URLs. */
+export const INDEXNOW_KEY = 'e55e9e8072029e97b597b3da620a59fb'

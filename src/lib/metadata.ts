@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 
 import { homeDict } from '@/i18n/home'
-import { APP_NAME, SITE_URL, localePath, type Locale } from '@/lib/site'
+import { APP_NAME, SITE_URL, SITE_VERIFICATION, localePath, type Locale } from '@/lib/site'
 
 export type Path = '' | '/privacy' | '/delete-account'
 
@@ -18,6 +18,18 @@ const ogImage = (locale: Locale) => ({
   alt: homeDict[locale].meta.ogTagline,
 })
 
+function verification(): Metadata['verification'] {
+  const { google, bing, yandex, naver } = SITE_VERIFICATION
+  const other: Record<string, string> = {}
+  if (bing) other['msvalidate.01'] = bing
+  if (naver) other['naver-site-verification'] = naver
+  return {
+    ...(google ? { google } : {}),
+    ...(yandex ? { yandex } : {}),
+    ...(Object.keys(other).length ? { other } : {}),
+  }
+}
+
 /** Root metadata for a locale's layout (defaults every page inherits). */
 export function rootMetadata(locale: Locale): Metadata {
   const t = homeDict[locale].meta
@@ -30,6 +42,7 @@ export function rootMetadata(locale: Locale): Metadata {
     creator: APP_NAME[locale],
     formatDetection: { telephone: false, email: false, address: false },
     robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large' } },
+    verification: verification(),
   }
 }
 

@@ -46,6 +46,15 @@ Each language has its own root layout (`src/app/(ar)`, `src/app/(en)`) so
   (BlurText, CountUp). The hero WebGL starts on first interaction, desktop
   only. Links to the other language use `prefetch={false}`.
 
+## Search engines
+
+- Verification codes for Google Search Console, Bing Webmaster Tools,
+  Yandex and Naver live in `SITE_VERIFICATION` (`src/lib/site.ts`) and
+  render as meta tags on every page.
+- IndexNow (Bing, Yandex, Naver…): the key is `INDEXNOW_KEY` in
+  `src/lib/site.ts`, served at `/<key>.txt`. After a deploy is live, run
+  `yarn indexnow` to submit every sitemap URL (or `yarn indexnow /privacy`).
+
 ## Where things live
 
 - `src/i18n/home.ts`, `src/i18n/privacy.ts` — all copy, ar + en. Every claim is
